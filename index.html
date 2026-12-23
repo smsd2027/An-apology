@@ -12,6 +12,7 @@ input{font:28px serif;text-align:center;letter-spacing:12px;width:220px;backgrou
 img{max-width:100%;border-radius:22px;border:1px solid #e3aec4;box-shadow:0 0 40px #b9668c66}
 #top{justify-content:flex-start;pointer-events:none}#top>*{margin:0;pointer-events:auto}#top button{margin-top:auto}
 #big{font-size:64px;margin:auto}
+#s6{justify-content:flex-end}#s6>:first-child{position:fixed;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:15% center;border:0;border-radius:0;box-shadow:none;margin:0;z-index:-1;animation:in 2s both}#s6 p{position:relative;margin:auto 0 0;padding:18px 20px;border-radius:20px;background:#140a17b3;animation:in 2s 3s both}
 </style></head><body><canvas id="c"></canvas>
 <section id="s0" class="on"><h1 data-t="name"></h1><div><button onclick="go('s1')">Yes</button><button onclick="go('s1')">Yes</button></div></section>
 <section id="s1"><h2>Type your password</h2><input id="pin" inputmode="numeric" type="password" maxlength="4"><p id="err"></p></section>
@@ -19,6 +20,6 @@ img{max-width:100%;border-radius:22px;border:1px solid #e3aec4;box-shadow:0 0 40
 <section id="s3"><h2 data-t="no"></h2><button onclick="start()">Okay</button></section>
 <section id="s4"><h1 id="big"></h1></section>
 <section id="top"><h1 data-t="title"></h1><p data-t="line"></p><button id="next" hidden onclick="photo()">Next</button></section>
-<section id="s6"><h2 data-t="moment"></h2><img id="ph" alt=""><p data-t="final"></p></section>
+<section id="s6"><img id="ph" alt=""><p data-t="final"></p></section>
 <audio id="au" loop preload="auto"></audio>
 <script src="texts.js"></script><script src="rose.js"></script></body></html>

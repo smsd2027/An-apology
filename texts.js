@@ -6,7 +6,6 @@ const T={
  no:"Nope, not an option. You're definitely seeing this.",
  title:"For you, Jhumur",
  line:"Every word is an apology. No word is a demand.",
- moment:"A moment we shared",
  final:"I'm really sorry for hurting you, and I'll never do it. I promise we will be happy together and live a peaceful life.\n\nPlease forgive me, just this once.\n\n— Sabbir"
 };
 // Optional: full Supabase public URLs. Otherwise keep the files next to index.html.

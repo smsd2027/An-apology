@@ -3,12 +3,12 @@ WHAT I MADE
 - Letter, then the "Sabbir wants to show you something" question. "No" shows your message.
 - "Forgive me" changes languages, then multiplies.
 - A mauve rose bouquet (flowers, stems, leaves, wrap, ribbon) built from apology words, then a slow zoom into the front rose.
-- "Next" opens a separate page: your photo and final message. Music loops once she taps Yes/Okay.
+- "Next" opens a separate page: your photo fills the screen, then the final message fades in. Music loops once she taps Yes/Okay.
 - Sized for phones.
 
 BEFORE YOU SEND
 1. Open texts.js and paste your exact wording. I could not read your current site, so the letter and final message are built from your prompt.
-2. Add photo.jpg (your picture) and song.mp3 (your copy of The Night We Met) next to index.html. Neither was included.
+2. Your photo is included as photo.jpg. Add song.mp3 (your copy of The Night We Met) next to index.html.
 
 PUT IT ONLINE (git)
   git init && git add . && git commit -m "for Jhumur"
