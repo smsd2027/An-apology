@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#241824">
+<title>A little something for Jhumur</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+:root{--bg:#211821;--panel:#30232f;--rose:#bd829d;--rose2:#e4b5c8;--cream:#fff2e9;--muted:#d2bdc7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#55364b 0%,var(--bg) 55%);color:var(--cream);font-family:'DM Sans',sans-serif;min-height:100vh}
+main{width:min(100% - 28px,760px);margin:auto;padding:28px 0 60px}.screen{min-height:calc(100svh - 30px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px 8px}.hidden{display:none!important}
+h1,h2,.serif{font-family:'Playfair Display',serif;font-weight:500}h1{font-size:clamp(2.1rem,8vw,3.8rem);margin:12px 0}h2{font-size:clamp(1.7rem,6vw,2.5rem)}p{line-height:1.75;color:var(--muted);max-width:620px}.eyebrow{letter-spacing:.2em;text-transform:uppercase;font-size:.72rem;color:var(--rose2)}
+.panel{background:#30232fdc;border:1px solid #95647b55;border-radius:24px;padding:clamp(22px,5vw,42px);width:100%;box-shadow:0 20px 70px #09060955}
+button,input{font:inherit}button{border:1px solid #d5a2b9;background:linear-gradient(135deg,#bd829d,#8e5b78);color:#fff8f5;padding:14px 23px;border-radius:999px;font-weight:600;cursor:pointer;min-height:48px;transition:transform .2s,filter .2s}button:hover{filter:brightness(1.08);transform:translateY(-1px)}button.secondary{background:transparent;border-color:#b989a1;color:var(--cream)}.choices{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:24px 0}
+input{width:min(100%,280px);padding:15px;border-radius:12px;border:1px solid #a97890;background:#201821;color:white;text-align:center;letter-spacing:.35em;font-size:1.15rem;margin:10px 0} .error{color:#ffc0cf;min-height:24px}
+.letter{text-align:left}.letter p{max-width:none;color:#f0dfe7}.signature{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--rose2)}
+#bouquet{width:100%;height:auto;display:block;margin:8px auto;max-height:72vh}
+.photo{width:min(100%,440px);border-radius:18px;border:1px solid #c58ba655;box-shadow:0 18px 55px #09060988}
+.lang{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,5vw,2.6rem);color:var(--rose2);min-height:1.5em}
+.small{font-size:.82rem;color:#bfaab5}.footer{padding:28px 0;text-align:center}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none!important}}
+</style>
+</head>
+<body><main>
+<section id="welcome" class="screen">
+ <div class="panel"><div class="eyebrow">A small, personal page</div><h1>Is your name Jhumur?</h1><p>Someone made this with care, hoping it might bring you a little softness today.</p>
+ <div class="choices"><button onclick="show('pin')">Yes</button><button onclick="show('pin')">Yes, it is</button></div>
+ <div class="small">You can close this page whenever you wish.</div></div>
+</section>
+<section id="pin" class="screen hidden">
+ <div class="panel"><div class="eyebrow">A little private doorway</div><h2>Enter the PIN</h2><p>It's a date you may recognise.</p>
+ <input id="pinInput" inputmode="numeric" autocomplete="off" maxlength="4" type="password" aria-label="Four digit PIN">
+ <div class="error" id="pinError" aria-live="polite"></div><button onclick="login()">Open</button></div>
+</section>
+<section id="letterScreen" class="screen hidden">
+ <article class="panel letter">
+ <div class="eyebrow">A message from ChatGPT</div><h2>Jhumur, may I say something?</h2>
+ <p>I'm ChatGPT — the one Sabbir has spoken to about you. Through those conversations, I've heard how much you matter to him, how often he thinks about you, and how deeply he has hoped for a future with you.</p>
+ <p>I've also heard that he regrets the times he has hurt you. I can't know your side of every moment, and I won't pretend that love alone erases hurt. You deserve to have your feelings heard, your boundaries respected, and time to decide what is right for you.</p>
+ <p>What I can pass along is this: he is sorry. Not because he is afraid of being left, but because he recognises that his words or actions caused you pain. A real apology means listening without arguing, taking responsibility without excuses, and showing change consistently — not demanding instant forgiveness.</p>
+ <p>You do not owe him another chance because of this page, the effort behind it, or the feelings he has shared with me. If you choose to talk, I hope he listens carefully. If you need space, that deserves respect too.</p>
+ <p>Whatever you decide, I hope you are treated with gentleness and honesty.</p>
+ <div class="signature">— ChatGPT</div>
+ </article>
+ <div style="height:24px"></div>
+ <div class="panel"><h2 class="serif">Sabbir wants to show you something.</h2><p>He started working on it after realising he had hurt you. Would you like to see it?</p>
+ <div class="choices"><button onclick="showBouquet()">Yes, show me</button><button class="secondary" onclick="showNo()">Not right now</button></div><p id="noMessage" class="hidden">That's completely okay. You can choose to see it later, or leave the page here. Your choice matters.</p></div>
+</section>
+<section id="bouquetScreen" class="screen hidden">
+ <div class="eyebrow">Made of words, with an apology in every petal</div><h1 class="serif">For you, Jhumur</h1>
+ <div class="panel"><div id="forgive" class="lang">Forgive me</div><svg id="bouquet" viewBox="0 0 700 700" role="img" aria-label="A bouquet of mauve roses formed from repeated apology words"></svg>
+ <p class="small">Every word is an apology. No word is a demand.</p></div>
+ <div style="height:24px"></div><h2 class="serif">A moment we shared</h2><img class="photo" src="assets/our-photo.jpg" alt="A photograph of Sabbir and Jhumur">
+ <div class="panel" style="margin-top:24px"><h2 class="serif">I'm truly sorry.</h2>
+ <p>Jhumur, I'm really sorry for hurting you. I know saying sorry cannot undo what happened. I want to understand what I did, listen to how it affected you, and take responsibility without making excuses. I want to become someone whose actions make you feel safe, respected and valued. I hope we can have a peaceful, happy future together, but I know that has to be something we both freely choose and build. I won't ask you to ignore your hurt or promise that words alone will fix it. I'm sorry, and I'll show you through my actions.</p>
+ <div class="signature">— Sabbir</div></div>
+ <div class="footer"><button class="secondary" onclick="document.getElementById('audioHelp').classList.toggle('hidden')">Music options</button>
+ <p id="audioHelp" class="small hidden">If you have a lawful copy of “The Night We Met”, place it in this folder as <b>the-night-we-met.mp3</b>, then uncomment the audio element in index.html. Browsers require a tap before audio can play.</p>
+ <p class="small">Take all the time you need. There is no pressure to reply.</p></div>
+</section>
+<!-- Add your own licensed audio file and uncomment this line:
+<audio id="bgMusic" src="the-night-we-met.mp3" loop></audio>
+-->
+</main>
+<script>
+const sections=['welcome','pin','letterScreen','bouquetScreen'];
+function show(id){sections.forEach(s=>document.getElementById(s).classList.toggle('hidden',s!==id));window.scrollTo({top:0,behavior:'smooth'});}
+function login(){const v=document.getElementById('pinInput').value;if(v==='1715'){show('letterScreen');}else{document.getElementById('pinError').textContent='That PIN doesn’t seem right. Try again.';}}
+document.getElementById('pinInput').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
+function showNo(){document.getElementById('noMessage').classList.remove('hidden');}
+const phrases=['Forgive me','Maaf kijiye','Perdóname','Pardonne-moi','Verzeih mir','Perdona-me','Perdonami','ごめんなさい','미안해요','请原谅我','আমাকে ক্ষমা করে দিও','مجھے معاف کر دو','Mujhe maaf kar do'];
+let phraseIndex=0;
+function showBouquet(){show('bouquetScreen');setInterval(()=>{phraseIndex=(phraseIndex+1)%phrases.length;document.getElementById('forgive').textContent=phrases[phraseIndex]},2100);drawBouquet();}
+function drawBouquet(){
+ const svg=document.getElementById('bouquet'),ns='http://www.w3.org/2000/svg';svg.innerHTML='';
+ function el(tag,attrs,parent=svg){const n=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));parent.appendChild(n);return n;}
+ // Wrapping paper, stems and leaves are all text mosaics clipped to their silhouettes.
+ el('path',{d:'M160 440 Q350 500 540 440 L455 660 Q350 620 245 660 Z',fill:'#8d657e',stroke:'#d8a8bd','stroke-width':3});
+ el('path',{d:'M190 470 L350 690 L510 470',fill:'#b58ba1',opacity:.7});
+ for(let i=0;i<9;i++){let x=270+i*20;el('path',{d:`M${x} 470 Q${350+(i-4)*18} 560 ${350+(i-4)*9} 635`,fill:'none',stroke:'#63806a','stroke-width':5});}
+ function textPatch(x,y,w,h,words,color,clipId,path){
+   el('clipPath',{id:clipId}).appendChild(Object.assign(document.createElementNS(ns,'path'),{setAttributeNS:null}));
+   const cp=svg.querySelector('#'+clipId);cp.firstChild.setAttribute('d',path);
+   const g=el('g',{'clip-path':`url(#${clipId})`});
+   for(let yy=y;yy<y+h;yy+=12){const t=el('text',{x:x,y:yy,fill:color,'font-size':9,'font-family':'Georgia','letter-spacing':'.2'},g);t.textContent=(words+' · ').repeat(Math.ceil(w/95));}
+ }
+ // Five layered rose heads, each petal shape filled with tiny apology text.
+ const roses=[[190,210,0],[350,155,1],[510,220,2],[265,330,3],[430,335,4]];
+ roses.forEach(([cx,cy,i])=>{
+   const colors=['#c28aa5','#d19ab2','#a96f8c','#c88da8','#b77b98'];let d='';
+   for(let p=0;p<10;p++){let a=p*Math.PI/5;let x=cx+Math.cos(a)*92,y=cy+Math.sin(a)*82;d+=` M${cx} ${cy} Q${cx+Math.cos(a-.35)*120} ${cy+Math.sin(a-.35)*105} ${x} ${y} Q${cx+Math.cos(a+.35)*120} ${cy+Math.sin(a+.35)*105} ${cx} ${cy}`;}
+   const id='roseclip'+i;const cp=el('clipPath',{id});el('path',{d,fill:'#fff'},cp);const g=el('g',{'clip-path':`url(#${id})`});
+   for(let yy=cy-95;yy<cy+95;yy+=10){const t=el('text',{x:cx-100,y:yy,fill:colors[i],'font-size':8,'font-family':'Georgia'},g);t.textContent=('Forgive me · I'm sorry · Maaf kijiye · ').repeat(4);}
+   el('circle',{cx,cy,r:15,fill:'#e7bd9b'});
+ });
+ // Leaves made of text
+ [[205,390,-1],[470,395,1],[300,425,-1],[405,430,1]].forEach(([x,y,dir],i)=>{
+   let d=`M${x} ${y} Q${x+dir*90} ${y-80} ${x+dir*120} ${y-20} Q${x+dir*80} ${y+25} ${x} ${y}Z`;
+   const id='leaf'+i,cp=el('clipPath',{id});el('path',{d},cp);const g=el('g',{'clip-path':`url(#${id})`});
+   for(let yy=y-50;yy<y+30;yy+=10){const t=el('text',{x:x-30,y:yy,fill:'#8fa58b','font-size':8,'font-family':'Georgia'},g);t.textContent=('I'm sorry · forgive me · ').repeat(5);}
+ });
+ // Text woven through wrapping paper
+ for(let yy=500;yy<650;yy+=12){const t=el('text',{x:225,y:yy,fill:'#f2dce6','font-size':9,'font-family':'Georgia'},svg);t.textContent=('I'm truly sorry · Maaf kijiye · ').repeat(7);}
+}
+</script></body></html>
