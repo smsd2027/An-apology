@@ -1,0 +1,27 @@
+WHAT I MADE
+- Name check (Yes / Yes), then PIN 1715.
+- Letter, then the "Sabbir wants to show you something" question. "No" shows your message.
+- "Forgive me" changes languages, then multiplies.
+- A mauve rose bouquet (flowers, stems, leaves, wrap, ribbon) built from apology words, then a slow zoom into the front rose.
+- "Next" opens a separate page: your photo and final message. Music loops once she taps Yes/Okay.
+- Sized for phones.
+
+BEFORE YOU SEND
+1. Open texts.js and paste your exact wording. I could not read your current site, so the letter and final message are built from your prompt.
+2. Add photo.jpg (your picture) and song.mp3 (your copy of The Night We Met) next to index.html. Neither was included.
+
+PUT IT ONLINE (git)
+  git init && git add . && git commit -m "for Jhumur"
+  git branch -M main
+  git remote add origin YOUR_REPO_URL
+  git push -u origin main
+Then use Render (New > Static Site, publish directory ".") or GitHub Pages.
+
+SUPABASE
+Supabase does not serve websites well (HTML shows as plain text on its default domain).
+Use it only for the files: Storage > new public bucket > upload photo.jpg and song.mp3,
+then paste their public URLs into MEDIA in texts.js.
+
+PRIVACY
+The PIN only keeps out casual visitors. Anyone who reads the code can see the PIN and text.
+Use a private repo, and keep the photo out of a public one.
